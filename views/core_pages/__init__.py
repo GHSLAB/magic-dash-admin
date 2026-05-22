@@ -144,7 +144,7 @@ def render(current_user_access_rule: str, current_pathname: str = None):
                                         [
                                             # logo
                                             html.Img(
-                                                src="/assets/imgs/logo.svg",
+                                                src=LayoutConfig.logo,
                                                 height=32,
                                                 style=style(display="block"),
                                             ),
@@ -154,13 +154,13 @@ def render(current_user_access_rule: str, current_pathname: str = None):
                                                     fac.AntdText(
                                                         BaseConfig.app_title,
                                                         strong=True,
-                                                        style=style(fontSize=20),
+                                                        style=style(fontSize=18),
                                                     ),
-                                                    fac.AntdText(
-                                                        BaseConfig.app_version,
-                                                        className="global-help-text",
-                                                        style=style(fontSize=12),
-                                                    ),
+                                                    # fac.AntdText(
+                                                    #     BaseConfig.app_version,
+                                                    #     className="global-help-text",
+                                                    #     style=style(fontSize=12),
+                                                    # ),
                                                 ],
                                                 align="baseline",
                                                 size=3,

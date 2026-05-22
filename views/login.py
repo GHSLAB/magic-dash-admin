@@ -126,12 +126,12 @@ def render():
                         fac.AntdSpace(
                             [
                                 html.Img(
-                                    src="/assets/imgs/logo.svg",
+                                    src=LayoutConfig.logo,
                                     height=72,
                                 ),
                                 fac.AntdText(
                                     BaseConfig.app_title,
-                                    style=style(fontSize=36),
+                                    style=style(fontSize=36, fontWeight="bold"),
                                 ),
                                 fac.AntdForm(
                                     [
