@@ -311,9 +311,9 @@ def render(current_user_access_rule: str, current_pathname: str = None):
                                         # 用户头像
                                         fac.AntdAvatar(
                                             mode="text",
-                                            text="🤩",
+                                            text=current_user.user_name[0].upper(),
                                             size=36,
-                                            style=style(background="#f4f6f9"),
+                                            style=style(background="#cdcdcd"),
                                         ),
                                         # 用户名+角色
                                         fac.AntdFlex(
