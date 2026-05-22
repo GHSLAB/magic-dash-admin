@@ -1,4 +1,11 @@
 import os
+import sys
+
+# 将项目根目录添加到sys.path中，确保可以正确导入模块
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
 import questionary
 from rich.console import Console
 from rich.panel import Panel
@@ -11,9 +18,12 @@ from cryptography.hazmat.backends import default_backend
 from models import db
 
 # 导入相关数据表模型
-from .users import Users
-from .departments import Departments
+from models.users import Users
+from models.departments import Departments
 from configs import AuthConfig, BaseConfig
+
+# rsa tool
+from tools.generate_rsa_keys import generate_rsa_key_pair, check_rsa_keys_exist
 
 # 创建rich console实例
 console = Console()
@@ -21,46 +31,6 @@ console = Console()
 # 创建表（如果表不存在）
 db.create_tables([Users, Departments])
 
-
-def generate_rsa_key_pair():
-    """生成RSA密钥对并保存到项目根目录"""
-
-    private_key_path = BaseConfig.rsa_private_key_path
-    public_key_path = BaseConfig.rsa_public_key_path
-
-    # 生成RSA密钥对
-    private_key = rsa.generate_private_key(
-        public_exponent=65537, key_size=2048, backend=default_backend()
-    )
-
-    # 序列化私钥
-    private_pem = private_key.private_bytes(
-        encoding=serialization.Encoding.PEM,
-        format=serialization.PrivateFormat.PKCS8,
-        encryption_algorithm=serialization.NoEncryption(),
-    )
-
-    # 序列化公钥
-    public_key = private_key.public_key()
-    public_pem = public_key.public_bytes(
-        encoding=serialization.Encoding.PEM,
-        format=serialization.PublicFormat.SubjectPublicKeyInfo,
-    )
-
-    # 保存到文件
-    with open(private_key_path, "wb") as f:
-        f.write(private_pem)
-
-    with open(public_key_path, "wb") as f:
-        f.write(public_pem)
-
-
-def check_rsa_keys_exist():
-    """检查RSA密钥对文件是否已存在"""
-
-    return os.path.exists(BaseConfig.rsa_private_key_path) and os.path.exists(
-        BaseConfig.rsa_public_key_path
-    )
 
 
 def check_table_exists(table_model):

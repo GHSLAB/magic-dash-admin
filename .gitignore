@@ -8,3 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Database files
+*.db
+*.sqlite
+*.psql
+*.pem
+
+
+# Agent
+.trae/
