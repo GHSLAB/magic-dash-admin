@@ -8,6 +8,7 @@ dependencies = [
     "cryptography>=48.0.0",
     "dash[fastapi]>=4.2.0rc3,<5.0.0",
     "fastapi-login>=1.10.3",
+    "fastapi-offline>=1.7.6",
     "feffery-antd-components>=0.4.4,<0.5.0",
     "feffery-dash-utils>=0.2.6",
     "feffery-markdown-components>=0.4.3",

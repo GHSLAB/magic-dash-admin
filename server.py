@@ -2,6 +2,7 @@ from datetime import timedelta
 
 import dash
 from fastapi import Request
+from fastapi_offline import FastAPIOffline
 from fastapi.responses import HTMLResponse
 from fastapi_login import LoginManager
 from user_agents import parse
@@ -10,6 +11,12 @@ from dash.backends._fastapi import get_current_request
 from models.users import Users
 from configs import BaseConfig
 
+# 初始化FastAPI-Offline
+fastapi_app = FastAPIOffline(
+    debug=True,
+    docs_url="/api/docs"
+)
+
 app = dash.Dash(
     __name__,
     title=BaseConfig.app_title,
@@ -17,8 +24,8 @@ app = dash.Dash(
     compress=True,
     update_title=None,
     backend="fastapi",
+    server=fastapi_app,
 )
-server = app.server
 
 
 class AnonymousUser:

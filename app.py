@@ -251,4 +251,4 @@ def duplicate_login_check(n_intervals, pathname):
 if __name__ == "__main__":
     # 非正式环境下开发调试预览用
     # 生产环境推荐使用gunicorn启动
-    app.run(debug=True)
+    app.run(debug=True,port=8791)
