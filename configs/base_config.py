@@ -5,10 +5,10 @@ class BaseConfig:
     """应用基础配置参数"""
 
     # 应用基础标题
-    app_title: str = "Magic Dash Pro"
+    app_title: str = "Magic Dash Admin"
 
     # 应用版本
-    app_version: str = "0.5.0rc3"
+    app_version: str = "0.1"
 
     # 是否启用版本更新日志通知功能，每次的新版本更新日志将在用户点击“已阅”按钮后不再重复展示
     enable_version_changelog_modal: bool = False
@@ -17,14 +17,14 @@ class BaseConfig:
     version_changelog_markdown_folder: str = "changelogs"
 
     # 应用密钥，fastapi-login基于此密钥签发JWT，建议长度不低于32字节
-    app_secret_key: str = "magic-dash-pro-fastapi-demo-secret-key"
+    app_secret_key: str = "magic-dash-admin-demo-secret-key"
 
     # 应用会话cookie名称
     # 由于同一主机地址下的不同端口，在浏览器中会
     # 共享cookies，因此在同一主机地址下部署多套基于
     # magic-dash-pro模板开发的独立项目时，请为各个项目
     # 设置不同的app_session_cookie_name
-    app_session_cookie_name: str = "magic_dash_pro_fastapi_session"
+    app_session_cookie_name: str = "magic_dash_admin_session"
 
     # 登录会话有效期，单位：秒
     login_session_expire_seconds: int = 12 * 60 * 60
@@ -64,10 +64,10 @@ class BaseConfig:
     )
 
     # 用于登录密码加密传输的RSA公钥文件路径
-    rsa_public_key_path: str = "magic_dash_pro_public_key.pem"
+    rsa_public_key_path: str = "./assets/rsa/magic_dash_admin_public_key.pem"
 
     # 用于登录密码加密传输的RSA私钥文件路径
-    rsa_private_key_path: str = "magic_dash_pro_private_key.pem"
+    rsa_private_key_path: str = "./assets/rsa/magic_dash_admin_private_key.pem"
 
     # 针对用户登录页面，是否添加额外的滑块验证
     enable_login_captcha: bool = False

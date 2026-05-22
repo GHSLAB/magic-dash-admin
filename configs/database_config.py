@@ -15,7 +15,7 @@ class DatabaseConfig:
         "port": 5432,
         "user": "postgres",
         "password": "admin123",
-        "database": "magic_dash_pro",
+        "database": "magic_dash_admin",
     }
 
     # 当database_type为'mysql'时，对应的数据库连接配置参数，使用时请根据实际情况修改
@@ -24,5 +24,5 @@ class DatabaseConfig:
         "port": 3306,
         "user": "root",
         "password": "admin123",
-        "database": "magic_dash_pro",
+        "database": "magic_dash_admin",
     }
