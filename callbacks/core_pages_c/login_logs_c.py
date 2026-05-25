@@ -131,23 +131,22 @@ def handle_login_logs_export_data(confirmCounts):
                 "%Y-%m-%d %H:%M:%S"
             )
 
-        # 生成CSV字符串
+        # 生成CSV字符串（使用UTF-8-sig编码以解决Excel中文乱码问题）
         output = io.StringIO()
         writer = csv.DictWriter(output, fieldnames=all_login_logs[0].keys())
         writer.writeheader()
         writer.writerows(all_login_logs)
-        csv_string = output.getvalue()
+        csv_bytes = output.getvalue().encode("utf-8-sig")
 
         # 返回下载文件流
         set_props(
             "global-download",
             {
-                "data": dcc.send_string(
-                    csv_string,
+                "data": dcc.send_bytes(
+                    csv_bytes,
                     "登录日志导出结果{}.csv".format(
                         datetime.now().strftime("%Y%m%d%H%M%S")
                     ),
-                    type="text/csv",
                 )
             },
         )
