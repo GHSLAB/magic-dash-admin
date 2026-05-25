@@ -10,12 +10,10 @@ from user_agents import parse
 from dash.backends._fastapi import get_current_request
 from models.users import Users
 from configs import BaseConfig
+from api.v1 import v1_api
 
 # 初始化FastAPI-Offline
-fastapi_app = FastAPIOffline(
-    debug=True,
-    docs_url="/api/docs"
-)
+fastapi_app = FastAPIOffline(debug=True, docs_url="/api/docs")
 
 app = dash.Dash(
     __name__,
@@ -26,6 +24,9 @@ app = dash.Dash(
     backend="fastapi",
     server=fastapi_app,
 )
+
+# 挂载 V1 子应用
+fastapi_app.mount("/api/v1", v1_api)
 
 
 class AnonymousUser:
