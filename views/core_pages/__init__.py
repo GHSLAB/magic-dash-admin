@@ -6,7 +6,7 @@ from feffery_dash_utils.style_utils import style
 
 from server import current_user
 from configs import BaseConfig, RouterConfig, LayoutConfig, AuthConfig
-from views.core_pages import independent_page_demo, independent_wildcard_page_demo
+from views.core_pages.demo import independent_page_demo, independent_wildcard_page_demo
 from components import (
     core_side_menu,
     personal_info,

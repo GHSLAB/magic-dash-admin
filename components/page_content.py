@@ -1,21 +1,24 @@
 import feffery_antd_components as fac
 
-from views.core_pages import (
-    index,
-    page1,
-    sub_menu_page1,
-    sub_menu_page2,
-    sub_menu_page3,
-    independent_page,
-    independent_wildcard_page,
-    url_params_page,
-    # 系统管理相关页面
-    login_logs,
-)
-
 
 def render(pathname: str, current_url: str = None):
     """渲染pathname对应的页面内容"""
+
+    from views.core_pages import (
+        index,
+        # 系统管理相关页面
+        login_logs,
+    )
+
+    from views.core_pages.demo import (
+        page1,
+        sub_menu_page1,
+        sub_menu_page2,
+        sub_menu_page3,
+        independent_page,
+        independent_wildcard_page,
+        url_params_page,
+    )
 
     # 初始化页面返回内容
     page_content = fac.AntdAlert(
