@@ -72,6 +72,7 @@ def render():
                         bordered=True,
                         tableLayout="fixed",
                         rowSelectionType="checkbox",
+                        rowSelectionWidth="80px",
                         sortOptions={
                             "sortDataIndexes": [
                                 "id",
