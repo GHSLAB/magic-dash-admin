@@ -26,6 +26,43 @@ class RouterConfig:
                         "href": "/",
                     },
                 },
+            ],
+        },
+        {
+            "component": "ItemGroup",
+            "props": {
+                "title": "系统管理",
+                "key": "系统管理",
+            },
+            "children": [
+                {
+                    "component": "SubMenu",
+                    "props": {
+                        "key": "日志管理",
+                        "title": "日志管理",
+                        "icon": "antd-history",
+                    },
+                    "children": [
+                        {
+                            "component": "Item",
+                            "props": {
+                                "key": "/core/login-logs",
+                                "title": "登录日志",
+                                "icon": "antd-login",
+                                "href": "/core/login-logs",
+                            },
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            "component": "ItemGroup",
+            "props": {
+                "title": "演示页面",
+                "key": "演示页面",
+            },
+            "children": [
                 {
                     "component": "Item",
                     "props": {
@@ -33,6 +70,15 @@ class RouterConfig:
                         "key": "/core/page1",
                         "icon": "antd-app-store",
                         "href": "/core/page1",
+                    },
+                },
+                {
+                    "component": "Item",
+                    "props": {
+                        "title": "其他页面1",
+                        "key": "/core/other-page1",
+                        "icon": "antd-app-store",
+                        "href": "/core/other-page1",
                     },
                 },
                 {
@@ -96,52 +142,6 @@ class RouterConfig:
                         "href": "/core/url-params-page",
                     },
                 },
-            ],
-        },
-        {
-            "component": "ItemGroup",
-            "props": {
-                "title": "系统管理",
-                "key": "系统管理",
-            },
-            "children": [
-                {
-                    "component": "SubMenu",
-                    "props": {
-                        "key": "日志管理",
-                        "title": "日志管理",
-                        "icon": "antd-history",
-                    },
-                    "children": [
-                        {
-                            "component": "Item",
-                            "props": {
-                                "key": "/core/login-logs",
-                                "title": "登录日志",
-                                "icon": "antd-login",
-                                "href": "/core/login-logs",
-                            },
-                        },
-                    ],
-                },
-            ],
-        },
-        {
-            "component": "ItemGroup",
-            "props": {
-                "title": "其他页面",
-                "key": "其他页面",
-            },
-            "children": [
-                {
-                    "component": "Item",
-                    "props": {
-                        "title": "其他页面1",
-                        "key": "/core/other-page1",
-                        "icon": "antd-app-store",
-                        "href": "/core/other-page1",
-                    },
-                }
             ],
         },
     ]
