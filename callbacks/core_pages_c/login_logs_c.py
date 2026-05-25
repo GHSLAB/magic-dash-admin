@@ -9,7 +9,7 @@ import feffery_antd_components as fac
 from dash.dependencies import Input, Output, State
 
 from server import app
-from models.logs import LoginLogs
+from service.login_logs_service import LoginLogsService
 
 
 @app.callback(
@@ -24,39 +24,7 @@ from models.logs import LoginLogs
 )
 def handle_login_logs_table_data_load(timeoutCount, pagination, sorter, _filter):
     """处理登录日志表数据加载"""
-
-    # 为本次查询构造查询条件
-    query_condition = {}
-
-    # 若存在有效排序条件
-    if sorter and sorter["columns"]:
-        query_condition["order_by"] = sorter["columns"][0]
-        query_condition["order"] = sorter["orders"][0]
-
-    # 若存在有效筛选条件
-    if _filter:
-        if _filter.get("user_name"):
-            query_condition["user_name_keyword"] = _filter["user_name"][0]
-
-    # 获取登录日志数据
-    match_login_logs = LoginLogs.get_logs(
-        limit=pagination["pageSize"],
-        offset=(pagination["current"] - 1) * pagination["pageSize"],
-        **query_condition,  # 传入实际查询条件
-    )
-
-    return [
-        {
-            **item,
-            "status": {
-                "tag": item["status"],
-                "color": "green" if item["status"] == "登录成功" else "red",
-            },
-            "login_datetime": item["login_datetime"].strftime("%Y-%m-%d %H:%M:%S"),
-            "key": item["id"],
-        }
-        for item in match_login_logs
-    ]
+    return LoginLogsService.get_table_data(pagination, sorter, _filter)
 
 
 @app.callback(
@@ -100,7 +68,7 @@ def handle_login_logs_refresh_delete_truncate(*args):
             )
         else:
             # 执行针对目标记录行的删除操作
-            LoginLogs.delete_logs(log_ids=target_keys)
+            LoginLogsService.delete_logs(target_keys)
             # 消息提示
             set_props(
                 "global-message",
@@ -114,7 +82,7 @@ def handle_login_logs_refresh_delete_truncate(*args):
     # 若本次为清空操作
     elif dash.ctx.triggered_id == "core-login-logs-truncate-data-confirm":
         # 执行针对登录日志记录的清空操作
-        LoginLogs.truncate_logs()
+        LoginLogsService.truncate_logs()
         # 消息提示
         set_props(
             "global-message",
@@ -132,7 +100,7 @@ def handle_login_logs_refresh_delete_truncate(*args):
             # 重置分页参数
             "pagination": {
                 "current": 1,
-                "total": LoginLogs.get_count(),  # 获取登录日志最新记录数
+                "total": LoginLogsService.get_total_count(),  # 获取登录日志最新记录数
                 "pageSize": 10,
                 "showSizeChanger": False,
             },
@@ -153,7 +121,7 @@ def handle_login_logs_export_data(confirmCounts):
     time.sleep(0.5)
 
     # 查询全部数据记录
-    all_login_logs = LoginLogs.get_logs()
+    all_login_logs = LoginLogsService.get_all_logs()
 
     # 若登录日志记录不为空
     if all_login_logs:

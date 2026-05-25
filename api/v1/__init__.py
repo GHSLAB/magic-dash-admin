@@ -2,6 +2,7 @@ from fastapi_offline import FastAPIOffline
 from configs import BaseConfig
 
 from . import health
+from . import login_logs
 
 v1_api = FastAPIOffline(
     title=f"{BaseConfig.app_title} - V1 API",
@@ -12,3 +13,4 @@ v1_api = FastAPIOffline(
 )
 
 v1_api.include_router(health.router)
+v1_api.include_router(login_logs.router)
