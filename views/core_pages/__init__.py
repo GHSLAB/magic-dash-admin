@@ -86,84 +86,8 @@ def render(current_user_access_rule: str, current_pathname: str = None):
             ),
             # 版本更新日志通知
             version_changelog_modal.render(),
-            # 页首
-            fac.AntdRow(
-                [
-                    # logo+标题+版本+侧边折叠按钮
-                    fac.AntdCol(
-                        fac.AntdFlex(
-                            [
-                                dcc.Link(
-                                    fac.AntdSpace(
-                                        [
-                                            # logo
-                                            html.Img(
-                                                src=LayoutConfig.logo,
-                                                height=32,
-                                                style=style(display="block"),
-                                            ),
-                                            fac.AntdSpace(
-                                                [
-                                                    # 标题
-                                                    fac.AntdText(
-                                                        BaseConfig.app_title,
-                                                        strong=True,
-                                                        style=style(fontSize=18),
-                                                    ),
-                                                    # fac.AntdText(
-                                                    #     BaseConfig.app_version,
-                                                    #     className="global-help-text",
-                                                    #     style=style(fontSize=12),
-                                                    # ),
-                                                ],
-                                                align="baseline",
-                                                size=3,
-                                                id="core-header-title",
-                                            ),
-                                        ]
-                                    ),
-                                    href="/",
-                                ),
-                                # 侧边折叠按钮
-                                fac.AntdButton(
-                                    fac.AntdIcon(
-                                        id="core-side-menu-collapse-button-icon",
-                                        icon="antd-menu-fold",
-                                        className="global-help-text",
-                                    ),
-                                    id="core-side-menu-collapse-button",
-                                    type="text",
-                                    size="small",
-                                ),
-                            ],
-                            id="core-header-side",
-                            justify="space-between",
-                            align="center",
-                            style=style(
-                                width=LayoutConfig.core_side_width,
-                                height="100%",
-                                paddingLeft=20,
-                                paddingRight=20,
-                                borderRight="1px solid #dae0ea",
-                                boxSizing="border-box",
-                            ),
-                        ),
-                        flex="none",
-                    ),
-                    # 页面搜索+功能图标+用户信息
-                    header.render(current_user_access_rule),
-                ],
-                wrap=False,
-                align="middle",
-                style=style(
-                    height=72,
-                    borderBottom="1px solid #dae0ea",
-                    position="sticky",
-                    top=0,
-                    zIndex=1000,
-                    background="#fff",
-                ),
-            ),
+            # 页首（贯穿全宽）
+            header.render(current_user_access_rule),
             # 主题区域
             fac.AntdRow(
                 [

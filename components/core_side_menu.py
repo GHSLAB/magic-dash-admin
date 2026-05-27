@@ -1,4 +1,5 @@
 from copy import deepcopy
+from dash import html
 import feffery_antd_components as fac
 import feffery_utils_components as fuc
 from feffery_dash_utils.style_utils import style
@@ -49,22 +50,49 @@ def render(current_user_access_rule: str):
                     )
 
     return fac.AntdAffix(
-        fuc.FefferyDiv(
+        html.Div(
             [
-                # 侧边菜单
-                fac.AntdMenu(
-                    id="core-side-menu",
-                    menuItems=current_menu_items,
-                    mode="inline",
-                    style=style(border="none", width="100%"),
-                )
+                # 侧边菜单（可滚动区域）
+                fuc.FefferyDiv(
+                    [
+                        fac.AntdMenu(
+                            id="core-side-menu",
+                            menuItems=current_menu_items,
+                            mode="inline",
+                            style=style(border="none", width="100%"),
+                        ),
+                    ],
+                    scrollbar="hidden",
+                    style=style(
+                        flex="auto",
+                        overflowY="auto",
+                        padding="0 8px",
+                    ),
+                ),
+                # 侧边折叠按钮（固定底部）
+                fac.AntdCenter(
+                    fac.AntdButton(
+                        fac.AntdIcon(
+                            id="core-side-menu-collapse-button-icon",
+                            icon="antd-menu-fold",
+                            className="global-help-text",
+                        ),
+                        id="core-side-menu-collapse-button",
+                        type="text",
+                        size="small",
+                    ),
+                    style=style(
+                        flex="none",
+                        padding="8px 0",
+                        borderTop="1px solid #f0f0f0",
+                    ),
+                ),
             ],
-            scrollbar="hidden",
             style=style(
                 height="calc(100vh - 72px)",
-                overflowY="auto",
+                display="flex",
+                flexDirection="column",
                 borderRight="1px solid #dae0ea",
-                padding="0 8px",
             ),
         ),
         id="core-side-menu-affix",

@@ -15,17 +15,10 @@ app.clientside_callback(
     ClientsideFunction(
         namespace="clientside_basic", function_name="handleSideCollapse"
     ),
-    [
-        Output("core-side-menu-collapse-button-icon", "icon"),
-        Output("core-header-side", "style"),
-        Output("core-header-title", "style"),
-        Output("core-side-menu-affix", "style"),
-        Output("core-side-menu", "inlineCollapsed"),
-    ],
+    Output("core-side-menu-collapse-button-icon", "icon"),
     Input("core-side-menu-collapse-button", "nClicks"),
     [
         State("core-side-menu-collapse-button-icon", "icon"),
-        State("core-header-side", "style"),
         State("core-page-config", "data"),
     ],
     prevent_initial_call=True,

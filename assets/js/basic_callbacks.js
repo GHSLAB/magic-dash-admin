@@ -12,46 +12,21 @@ console.error = function (...args) {
 window.dash_clientside = Object.assign({}, window.dash_clientside, {
     clientside_basic: {
         // 处理核心页面侧边栏展开/收起
-        handleSideCollapse: (nClicks, originIcon, originHeaderSideStyle, coreConfig) => {
-            // 若先前为展开状态
+        handleSideCollapse: (nClicks, originIcon, coreConfig) => {
+            // 若先前为展开状态，执行折叠
             if (originIcon === 'antd-menu-fold') {
-                return [
-                    // 更新图标
-                    'antd-menu-unfold',
-                    // 更新页首侧边容器样式
-                    {
-                        ...originHeaderSideStyle,
-                        width: 110
-                    },
-                    // 更新页首标题样式
-                    {
-                        display: 'none'
-                    },
-                    // 更新侧边菜单容器样式
-                    {
-                        width: 110
-                    },
-                    // 更新侧边菜单折叠状态
-                    true
-                ]
+                // 先折叠菜单，再缩窄宽度，避免布局跳动
+                dash_clientside.set_props('core-side-menu', { inlineCollapsed: true });
+                dash_clientside.set_props('core-side-menu-affix', { style: { width: 80 } });
+                return 'antd-menu-unfold';
             } else {
-                return [
-                    // 更新图标
-                    'antd-menu-fold',
-                    // 更新页首侧边容器样式
-                    {
-                        ...originHeaderSideStyle,
-                        width: coreConfig.core_side_width
-                    },
-                    // 更新页首标题样式
-                    {},
-                    // 更新侧边菜单容器样式
-                    {
-                        width: coreConfig.core_side_width
-                    },
-                    // 更新侧边菜单折叠状态
-                    false
-                ]
+                // 先展宽容器，再展开菜单
+                dash_clientside.set_props('core-side-menu-affix', { style: { width: coreConfig.core_side_width } });
+                // 延迟一帧再展开菜单，让宽度先生效
+                requestAnimationFrame(() => {
+                    dash_clientside.set_props('core-side-menu', { inlineCollapsed: false });
+                });
+                return 'antd-menu-fold';
             }
         },
         // 控制页面搜索切换页面的功能
