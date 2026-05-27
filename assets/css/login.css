@@ -14,3 +14,9 @@
     background-image: radial-gradient(rgba(0, 106, 255, 0.4) 1px, #ffffff 1px);
     background-size: 25px 25px;
 }
+
+@media (max-width: 360px) {
+    .login-title {
+        font-size: 20px !important;
+    }
+}

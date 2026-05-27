@@ -17,6 +17,7 @@ def get_login_form_content():
             html.Img(src=LayoutConfig.logo, height=72),
             fac.AntdText(
                 BaseConfig.app_title,
+                className="login-title",
                 style=style(fontSize=28, fontWeight="bold"),
             ),
             fac.AntdForm(
