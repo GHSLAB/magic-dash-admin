@@ -45,6 +45,15 @@ class RouterConfig:
                     },
                 },
                 {
+                    "component": "Item",
+                    "props": {
+                        "key": "/core/api-doc",
+                        "title": "API文档",
+                        "icon": "antd-api",
+                        "href": "/core/api-doc",
+                    },
+                },
+                {
                     "component": "SubMenu",
                     "props": {
                         "key": "日志管理",
@@ -174,6 +183,7 @@ class RouterConfig:
         "/core/independent-wildcard-page": "独立通配页面渲染入口页",
         "/core/url-params-page": "url参数提取示例",
         "/core/login-logs": "登录日志",
+        "/core/api-doc": "API文档",
         "/core/other-page1": "其他页面1",
         "/403-demo": "403状态页演示",
         "/404-demo": "404状态页演示",

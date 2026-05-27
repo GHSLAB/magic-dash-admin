@@ -8,6 +8,7 @@ def render(pathname: str, current_url: str = None):
         index,
         # 系统管理相关页面
         login_logs,
+        api_doc,
     )
 
     from views.system import user_management
@@ -80,5 +81,10 @@ def render(pathname: str, current_url: str = None):
     elif pathname == "/core/login-logs":
         # 更新页面返回内容
         page_content = login_logs.render()
+
+    # API文档
+    elif pathname == "/core/api-doc":
+        # 更新页面返回内容
+        page_content = api_doc.render()
 
     return page_content
