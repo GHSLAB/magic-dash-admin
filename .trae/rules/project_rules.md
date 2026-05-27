@@ -1,3 +1,7 @@
+---
+alwaysApply: false
+description: 
+---
 # Magic Dash Admin 项目级规则
 
 ## 环境配置
