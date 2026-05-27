@@ -36,6 +36,15 @@ class RouterConfig:
             },
             "children": [
                 {
+                    "component": "Item",
+                    "props": {
+                        "key": "/system/user_management",
+                        "title": "用户管理",
+                        "icon": "antd-user",
+                        "href": "/system/user_management",
+                    },
+                },
+                {
                     "component": "SubMenu",
                     "props": {
                         "key": "日志管理",
@@ -155,6 +164,7 @@ class RouterConfig:
     valid_pathnames: dict = {
         "/login": "登录页",
         "/": "首页",
+        "/system/user_management": "用户管理",
         index_pathname: "首页",
         "/core/page1": "主要页面1",
         "/core/sub-menu-page1": "子菜单演示1",

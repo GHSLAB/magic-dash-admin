@@ -296,7 +296,7 @@ def handle_add_user(okCounts, values):
                 },
             )
 
-            # 刷新用户列表
+            # 刷新用户管理
             set_props(
                 "user-manage-table",
                 {"data": refresh_user_manage_table_data()},
@@ -328,7 +328,7 @@ def handle_user_delete(nClicksButton, clickedContent, recentlyButtonClickedRow):
             },
         )
 
-        # 刷新用户列表
+        # 刷新用户管理
         set_props(
             "user-manage-table",
             {"data": refresh_user_manage_table_data()},

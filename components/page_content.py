@@ -10,6 +10,8 @@ def render(pathname: str, current_url: str = None):
         login_logs,
     )
 
+    from views.system import user_management
+
     from views.core_pages.demo import (
         page1,
         sub_menu_page1,
@@ -69,6 +71,11 @@ def render(pathname: str, current_url: str = None):
         page_content = url_params_page.render(current_url=current_url)
 
     # 系统管理相关页面
+    # 用户管理
+    elif pathname == "/system/user_management":
+        # 更新页面返回内容
+        page_content = user_management.render()
+
     # 日志管理-登录日志
     elif pathname == "/core/login-logs":
         # 更新页面返回内容
