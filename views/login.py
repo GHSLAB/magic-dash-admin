@@ -17,7 +17,7 @@ def get_login_form_content():
             html.Img(src=LayoutConfig.logo, height=72),
             fac.AntdText(
                 BaseConfig.app_title,
-                style=style(fontSize=36, fontWeight="bold"),
+                style=style(fontSize=28, fontWeight="bold"),
             ),
             fac.AntdForm(
                 [
@@ -81,7 +81,7 @@ def get_login_form_content():
                     ),
                 ],
                 layout="vertical",
-                style=style(width=350),
+                style=style(width=360,maxWidth="calc(90vw - 40px)"),
             ),
         ],
         direction="vertical",
