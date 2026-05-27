@@ -9,6 +9,12 @@ class AuthConfig:
         "normal": {
             "description": "常规用户",
         },
+        "editor": {
+            "description": "编辑人员",
+        },
+        "viewer": {
+            "description": "只读用户",
+        },
     }
 
     # 常规用户角色
@@ -16,6 +22,12 @@ class AuthConfig:
 
     # 管理员角色
     admin_role: str = "admin"
+
+    # 编辑人员角色
+    editor_role: str = "editor"
+
+    # 只读用户角色
+    viewer_role: str = "viewer"
 
     # 不同角色权限页面可访问性规则，其中'include'模式下自动会纳入首页，无需额外设置
     # type：规则类型，可选项有'all'（可访问全部页面）、'include'（可访问指定若干页面）、'exclude'（不可访问指定若干页面）
@@ -29,5 +41,22 @@ class AuthConfig:
                 "/core/login-logs",
             ],
         },
-        # "normal": {"type": "include", "keys": ["/core/page2", "/core/page5"]},
+        "editor": {
+            "type": "exclude",
+            "keys": [
+                # 编辑人员禁止访问系统管理相关页面
+                "/core/login-logs",
+                "/system/user_management",
+            ],
+        },
+        "viewer": {
+            "type": "include",
+            "keys": [
+                # 只读用户仅可访问首页与演示页面
+                "/core/page1",
+                "/core/sub-menu-page1",
+                "/core/sub-menu-page2",
+                "/core/sub-menu-page3",
+            ],
+        },
     }
