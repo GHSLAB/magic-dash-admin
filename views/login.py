@@ -1,8 +1,10 @@
-from dash import html, dcc
+from dash import html, dcc, dash
+from dash.dependencies import Input, Output, State
 import feffery_antd_components as fac
 import feffery_utils_components as fuc
 from feffery_dash_utils.style_utils import style
 
+from server import app
 from configs import BaseConfig, LayoutConfig, LoginConfig
 from utils.crypto_utils import rsa_public_key
 
@@ -186,7 +188,7 @@ def basic_login_layout():
                     if LoginConfig.login_content_type == "image"
                     else [get_background_video()]
                 ),
-                span=14,
+                flex="auto",
                 className="login-left-side",
                 style=(
                     style()
@@ -199,7 +201,8 @@ def basic_login_layout():
                     [get_login_form_content()],
                     style=style(height="calc(100% - 200px)"),
                 ),
-                span=10,
+                flex="none",
+                style=style(width=600, maxWidth="100vw"),
                 className="login-right-side",
             ),
         ],
@@ -251,9 +254,33 @@ def center_login_layout():
         ),
     )
 
-
+# 登录页面渲染函数
 def render():
-    if LoginConfig.login_page_style == "center":
-        return center_login_layout()
-    else:
-        return basic_login_layout()
+    return html.Div(
+        [
+            fuc.FefferyDeviceDetect(id="login-device-detect"),
+            dcc.Store(id="login-layout-store", data=LoginConfig.login_page_style),
+            html.Div(
+                id="login-layout-container",
+                children=(
+                    center_login_layout()
+                    if LoginConfig.login_page_style == "center"
+                    else basic_login_layout()
+                ),
+            ),
+        ]
+    )
+
+# 登录页面设备检测回调函数
+@app.callback(
+    Output("login-layout-container", "children"),
+    Output("login-layout-store", "data"),
+    Input("login-device-detect", "deviceInfo"),
+    State("login-layout-store", "data"),
+    prevent_initial_call=True,
+)
+def detect_login_device(deviceInfo, current_style):
+    if deviceInfo and deviceInfo.get("isMobile"):
+        if current_style != "center":
+            return center_login_layout(), "center"
+    return dash.no_update, dash.no_update
