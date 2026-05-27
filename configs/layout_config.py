@@ -5,7 +5,7 @@ class LayoutConfig:
     """页面布局相关配置参数"""
 
     # 应用logo路径
-    logo: str = "assets/imgs/logo.svg"
+    logo: str = "/assets/imgs/logo.svg"
     # 核心页面侧边栏像素宽度
     core_side_width: int = 280
 
@@ -24,6 +24,6 @@ class LoginConfig:
     # 登录页面背景内容形式，可选项有'image'（图片内容）、'video'（视频内容）
     login_content_type: Literal["image", "video"] = "video"
     # 登录页面背景图片路径，仅当login_content_type为'image'时有效
-    login_bg_image: str = "assets/imgs/login/left-side-bg.svg"
+    login_bg_image: str = "/assets/imgs/login/left-side-bg.svg"
     # 登录页面背景视频路径，仅当login_content_type为'video'时有效
-    login_bg_video: str = "assets/videos/login-bg.mp4"
+    login_bg_video: str = "/assets/videos/login-bg.mp4"
