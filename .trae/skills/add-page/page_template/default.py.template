@@ -1,0 +1,46 @@
+from dash import html
+import feffery_antd_components as fac
+from feffery_dash_utils.style_utils import style
+
+# 令对应当前页面的回调函数子模块生效
+import {callback_import_path}  # noqa: F401
+
+def render():
+    """
+    {page_describe}
+    """
+
+    return fac.AntdSpace(
+        [
+            fac.AntdBreadcrumb(items=[{{"title": "新页面"}}, {{"title": "{page_title}"}}]),
+            fac.AntdAlert(
+                type="info",
+                showIcon=True,
+                message="{page_name}",
+                description=fac.AntdText(
+                    [
+                        "{page_describe}",
+                        html.Br(),
+                        "本页面访问路径：",
+                        fac.AntdText("{page_url}", strong=True),
+                        html.Br(),
+                        "本页面模块路径：",
+                        fac.AntdText("{page_file_path}", strong=True),
+                    ]
+                ),
+            ),
+            fac.AntdCard(
+                [
+                    fac.AntdButton(
+                        "示例按钮",
+                        id="{page_name}-demo-button",
+                        type="primary"
+                    ),
+                    html.Div(id="{page_name}-demo-output")
+                ],
+                title="回调演示"
+            )
+        ],
+        direction="vertical",
+        style=style(width="100%"),
+    )

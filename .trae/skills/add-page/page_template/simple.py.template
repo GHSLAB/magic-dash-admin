@@ -1,0 +1,24 @@
+from dash import html
+import feffery_antd_components as fac
+
+# 令对应当前页面的回调函数子模块生效
+import {callback_import_path}  # noqa: F401
+
+def render():
+    """
+    {page_describe}
+    """
+
+    return html.Div(
+        [
+            fac.AntdTitle("{page_title}", level=2),
+            fac.AntdText("{page_describe}"),
+            html.Div(
+                [
+                    fac.AntdButton("点击我", id="{page_name}-demo-button"),
+                    html.Div(id="{page_name}-demo-output")
+                ]
+            )
+        ],
+        style={{"padding": "24px"}}
+    )
