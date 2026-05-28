@@ -5,6 +5,7 @@ from feffery_dash_utils.style_utils import style
 
 from server import current_user
 from configs import BaseConfig, RouterConfig, LayoutConfig, AuthConfig
+from components import about
 
 
 def get_page_search_options(current_user_access_rule: dict):
@@ -56,8 +57,10 @@ def get_page_search_options(current_user_access_rule: dict):
 
 def render(current_user_access_rule: dict):
     """渲染页首（贯穿全宽，包含logo+标题+折叠按钮、页面搜索、功能图标、用户信息）"""
-    return fac.AntdRow(
-        fac.AntdCol(
+    return fac.Fragment(
+        [
+            fac.AntdRow(
+                fac.AntdCol(
             fac.AntdFlex(
                 [
                     # 左侧：logo+标题
@@ -155,38 +158,39 @@ def render(current_user_access_rule: dict):
                                         ),
                                         title="页面重载",
                                     ),
-                                    # 示例功能图标
+                                    # # 示例功能图标
+                                    # fac.AntdTooltip(
+                                    #     fac.AntdButton(
+                                    #         icon=fac.AntdIcon(
+                                    #             icon="antd-setting",
+                                    #             className="global-help-text",
+                                    #         ),
+                                    #         type="text",
+                                    #     ),
+                                    #     title="示例功能图标",
+                                    # ),
+                                    # # 示例功能图标
+                                    # fac.AntdTooltip(
+                                    #     fac.AntdButton(
+                                    #         icon=fac.AntdIcon(
+                                    #             icon="antd-bell",
+                                    #             className="global-help-text",
+                                    #         ),
+                                    #         type="text",
+                                    #     ),
+                                    #     title="示例功能图标",
+                                    # ),
+                                    # 关于功能图标
                                     fac.AntdTooltip(
                                         fac.AntdButton(
-                                            icon=fac.AntdIcon(
-                                                icon="antd-setting",
-                                                className="global-help-text",
-                                            ),
-                                            type="text",
-                                        ),
-                                        title="示例功能图标",
-                                    ),
-                                    # 示例功能图标
-                                    fac.AntdTooltip(
-                                        fac.AntdButton(
-                                            icon=fac.AntdIcon(
-                                                icon="antd-bell",
-                                                className="global-help-text",
-                                            ),
-                                            type="text",
-                                        ),
-                                        title="示例功能图标",
-                                    ),
-                                    # 示例功能图标
-                                    fac.AntdTooltip(
-                                        fac.AntdButton(
+                                            id="core-about-modal-open-button",
                                             icon=fac.AntdIcon(
                                                 icon="antd-question-circle",
                                                 className="global-help-text",
                                             ),
                                             type="text",
                                         ),
-                                        title="示例功能图标",
+                                        title="关于",
                                     ),
                                     # 自定义分隔符
                                     html.Div(
@@ -291,4 +295,7 @@ def render(current_user_access_rule: dict):
             zIndex=1000,
             background="#fff",
         ),
-    )
+    ),
+    about.render(),
+]
+)
