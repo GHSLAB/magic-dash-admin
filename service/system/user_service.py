@@ -1,20 +1,19 @@
 import io
 import csv
 from typing import Dict, Any, List
-from datetime import datetime
 
 from models.users import Users
-from models.exceptions import InvalidUserError, ExistingUserError
+from models.exceptions import ExistingUserError
 from configs import AuthConfig
 
 
-class SystemService:
-    """系统管理相关服务"""
+class UserService:
+    """用户管理相关服务"""
 
     @staticmethod
     def get_user_table_data() -> List[Dict[str, Any]]:
         all_users = Users.get_all_users(with_department_name=True)
-        return SystemService._format_user_table_data(all_users)
+        return UserService._format_user_table_data(all_users)
 
     @staticmethod
     def _format_user_table_data(users: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
