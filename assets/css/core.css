@@ -2,41 +2,6 @@
 
 /* 侧边菜单栏相关样式自定义 */
 
-/* 侧边栏容器过渡动画 */
-#core-side-menu-affix {
-    transition: width 0.2s ease;
-    overflow: hidden;
-}
-
-/* 禁用Ant Design菜单非必要的过渡动画 */
-#core-side-menu,
-#core-side-menu *,
-#core-side-menu .ant-menu-submenu,
-#core-side-menu .ant-menu-item-group-title,
-#core-side-menu .ant-menu-item-group {
-    transition: none !important;
-    animation: none !important;
-}
-
-/* 为折叠/展开动画启用关键属性平滑过渡（覆盖上方的transition:none） */
-#core-side-menu .ant-menu-item,
-#core-side-menu .ant-menu-submenu-title {
-    transition: padding 0.2s ease !important;
-}
-
-#core-side-menu .ant-menu-item > span:not(.ant-menu-item-icon),
-#core-side-menu .ant-menu-submenu-title > span:not(.ant-menu-item-icon):not(.ant-menu-submenu-arrow) {
-    transition: opacity 0.15s ease, max-width 0.15s ease !important;
-}
-
-#core-side-menu .ant-menu-submenu-arrow {
-    transition: opacity 0.15s ease !important;
-}
-
-#core-side-menu .ant-menu-item-group-title {
-    transition: font-size 0.15s ease !important;
-}
-
 #core-side-menu .ant-menu-item-selected {
     background-color: #f4f6f9 !important;
     color: #006aff !important;
@@ -70,23 +35,4 @@
 
 #core-side-menu .ant-menu-inline {
     background: none !important;
-}
-
-/* 折叠状态下ItemGroup标题替换为横杠 */
-#core-side-menu.ant-menu-inline-collapsed .ant-menu-item-group-title {
-    font-size: 0;
-    text-align: center;
-}
-
-#core-side-menu.ant-menu-inline-collapsed .ant-menu-item-group-title::after {
-    content: "—";
-    font-size: 14px;
-    color: #999;
-}
-
-/* 折叠状态下SubMenu标题文字隐藏，图标保留 */
-#core-side-menu.ant-menu-inline-collapsed .ant-menu-submenu-title > span:not(.ant-menu-item-icon):not(.ant-menu-submenu-arrow) {
-    opacity: 0 !important;
-    max-width: 0 !important;
-    overflow: hidden !important;
 }

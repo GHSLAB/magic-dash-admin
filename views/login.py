@@ -202,7 +202,7 @@ def basic_login_layout():
                     style=style(height="calc(100% - 200px)"),
                 ),
                 flex="none",
-                style=style(width=600, maxWidth="100vw"),
+                style=style(width=800, maxWidth="100vw"),
                 className="login-right-side",
             ),
         ],
