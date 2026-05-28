@@ -14,12 +14,12 @@ from werkzeug.security import generate_password_hash
 from server import app, current_user
 from models.users import Users
 from models.departments import Departments
-from service.system_service import SystemService
+from service import UserService
 from configs import AuthConfig
 
 
 def _refresh_table_data():
-    return SystemService.get_user_table_data()
+    return UserService.get_user_table_data()
 
 
 def _build_operation_buttons(user_role):
@@ -191,7 +191,7 @@ def handle_add_user(okCounts, values):
         return
 
     try:
-        SystemService.add_user(
+        UserService.add_user(
             user_name=user_name,
             password=values["system-user-management-add-form-password"],
             user_role=values["system-user-management-add-form-user-role"],
@@ -249,7 +249,7 @@ def handle_delete_users(confirmCounts, selectedRowKeys):
         )
         return
 
-    SystemService.delete_users(target_keys)
+    UserService.delete_users(target_keys)
     set_props(
         "global-message",
         {
@@ -279,7 +279,7 @@ def handle_delete_users(confirmCounts, selectedRowKeys):
 def handle_table_button_click(nClicksButton, clickedContent, recentlyButtonClickedRow):
     if clickedContent == "删除":
         user_id = recentlyButtonClickedRow["user_id"]
-        SystemService.delete_users([user_id])
+        UserService.delete_users([user_id])
         set_props(
             "global-message",
             {
@@ -414,7 +414,7 @@ def handle_edit_user(okCounts, values):
     update_kwargs["department_id"] = new_dept
 
     try:
-        SystemService.update_user(user_id, **update_kwargs)
+        UserService.update_user(user_id, **update_kwargs)
         set_props(
             "global-message",
             {
@@ -455,7 +455,7 @@ def handle_edit_user(okCounts, values):
 def handle_export_users(confirmCounts):
     time.sleep(0.5)
 
-    csv_bytes = SystemService.export_users()
+    csv_bytes = UserService.export_users()
 
     if csv_bytes:
         set_props(

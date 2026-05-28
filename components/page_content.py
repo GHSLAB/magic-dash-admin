@@ -6,12 +6,13 @@ def render(pathname: str, current_url: str = None):
 
     from views.core_pages import (
         index,
+        dashboard,
         # 系统管理相关页面
         login_logs,
         api_doc,
     )
 
-    from views.system import user_management
+    from views.system import user_management, department_management
 
     from views.core_pages.demo import (
         page1,
@@ -35,6 +36,11 @@ def render(pathname: str, current_url: str = None):
     if pathname == "/":
         # 更新页面返回内容
         page_content = index.render()
+
+    # 仪表盘
+    elif pathname == "/core/dashboard":
+        # 更新页面返回内容
+        page_content = dashboard.render()
 
     # 以主要页面1做简单示例
     elif pathname == "/core/page1":
@@ -76,6 +82,11 @@ def render(pathname: str, current_url: str = None):
     elif pathname == "/system/user_management":
         # 更新页面返回内容
         page_content = user_management.render()
+
+    # 部门管理
+    elif pathname == "/system/department_management":
+        # 更新页面返回内容
+        page_content = department_management.render()
 
     # 日志管理-登录日志
     elif pathname == "/core/login-logs":

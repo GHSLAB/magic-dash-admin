@@ -9,7 +9,7 @@ import feffery_antd_components as fac
 from dash.dependencies import Input, Output, State
 
 from server import app
-from service.login_logs_service import LoginLogsService
+from service import LoginLogsService
 
 
 @app.callback(

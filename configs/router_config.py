@@ -11,6 +11,15 @@ class RouterConfig:
     # 核心页面侧边菜单完整结构
     core_side_menu: List[dict] = [
         {
+            "component": "Item",
+            "props": {
+                "title": "首页",
+                "key": "/",
+                "icon": "antd-home",
+                "href": "/",
+            },
+        },
+        {
             "component": "ItemGroup",
             "props": {
                 "title": "主要页面",
@@ -20,10 +29,10 @@ class RouterConfig:
                 {
                     "component": "Item",
                     "props": {
-                        "title": "首页",
-                        "key": "/",
-                        "icon": "antd-home",
-                        "href": "/",
+                        "title": "仪表盘",
+                        "key": "/core/dashboard",
+                        "icon": "antd-dashboard",
+                        "href": "/core/dashboard",
                     },
                 },
             ],
@@ -47,10 +56,10 @@ class RouterConfig:
                 {
                     "component": "Item",
                     "props": {
-                        "key": "/core/api-doc",
-                        "title": "API文档",
-                        "icon": "antd-api",
-                        "href": "/core/api-doc",
+                        "key": "/system/department_management",
+                        "title": "部门管理",
+                        "icon": "antd-apartment",
+                        "href": "/system/department_management",
                     },
                 },
                 {
@@ -71,6 +80,15 @@ class RouterConfig:
                             },
                         },
                     ],
+                },
+                {
+                    "component": "Item",
+                    "props": {
+                        "key": "/core/api-doc",
+                        "title": "API文档",
+                        "icon": "antd-api",
+                        "href": "/core/api-doc",
+                    },
                 },
             ],
         },
@@ -173,7 +191,9 @@ class RouterConfig:
     valid_pathnames: dict = {
         "/login": "登录页",
         "/": "首页",
+        "/core/dashboard": "仪表盘",
         "/system/user_management": "用户管理",
+        "/system/department_management": "部门管理",
         index_pathname: "首页",
         "/core/page1": "主要页面1",
         "/core/sub-menu-page1": "子菜单演示1",
