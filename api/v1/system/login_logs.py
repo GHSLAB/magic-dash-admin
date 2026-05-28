@@ -1,38 +1,37 @@
 from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
+from fastapi.responses import Response
+import logging
 
-from service.login_logs_service import LoginLogsService
+from service import LoginLogsService
+from utils.export_utils import export_to_csv
 
 router = APIRouter(prefix="/login-logs", tags=["Login Logs"])
+logger = logging.getLogger(__name__)
 
 
 class PaginationModel(BaseModel):
-    """分页参数模型"""
     current: int = Field(1, description="当前页码")
     pageSize: int = Field(10, description="每页记录数")
 
 
 class SorterModel(BaseModel):
-    """排序参数模型"""
     columns: Optional[List[str]] = None
     orders: Optional[List[str]] = None
 
 
 class FilterModel(BaseModel):
-    """筛选参数模型"""
     user_name: Optional[List[str]] = None
 
 
 class TableDataRequest(BaseModel):
-    """表数据请求模型"""
     pagination: PaginationModel
     sorter: Optional[SorterModel] = None
     _filter: Optional[FilterModel] = None
 
 
 class LoginLogResponse(BaseModel):
-    """登录日志响应模型"""
     status: str
     color: str
     login_datetime: str
@@ -46,7 +45,6 @@ class LoginLogResponse(BaseModel):
 
 
 class TableDataResponse(BaseModel):
-    """表数据响应模型"""
     data: List[Dict[str, Any]]
     total: int
 
@@ -59,11 +57,6 @@ def get_login_logs(
     order: Optional[str] = Query(None, description="排序方式 (ascend/descend)"),
     user_name_keyword: Optional[str] = Query(None, description="用户名关键词"),
 ):
-    """
-    获取登录日志列表
-    
-    支持分页、排序和用户名筛选
-    """
     pagination = {"current": current, "pageSize": pageSize}
     sorter = {"columns": [order_by], "orders": [order]} if order_by and order else {}
     _filter = {"user_name": [user_name_keyword]} if user_name_keyword else {}
@@ -73,25 +66,25 @@ def get_login_logs(
 
 @router.get("/count", summary="获取登录日志总数")
 def get_login_logs_count():
-    """
-    获取登录日志记录总数
-    """
     return {"total": LoginLogsService.get_total_count()}
 
 
-@router.get("/all", response_model=List[Dict[str, Any]], summary="获取所有登录日志")
-def get_all_login_logs():
-    """
-    获取所有登录日志记录（不分页）
-    """
-    return LoginLogsService.get_all_logs()
+@router.get("/export", summary="导出登录日志")
+def export_login_logs():
+    try:
+        all_logs = LoginLogsService.get_all_logs()
+        return export_to_csv(
+            data=all_logs,
+            fieldnames=["id", "user_id", "user_name", "ip", "browser", "os", "status", "login_datetime"],
+            filename_prefix="登录日志导出"
+        )
+    except Exception as e:
+        logger.error(f"导出登录日志失败: {str(e)}")
+        return Response(content=f"导出失败: {str(e)}", media_type="text/plain", status_code=500)
 
 
 @router.delete("/", summary="删除登录日志")
 def delete_login_logs(log_ids: str = Query(..., description="要删除的日志ID列表，逗号分隔")):
-    """
-    删除指定的登录日志记录
-    """
     log_id_list = [int(id.strip()) for id in log_ids.split(",") if id.strip()]
     LoginLogsService.delete_logs(log_id_list)
     return {"message": "删除成功", "deleted_count": len(log_id_list)}
@@ -99,8 +92,5 @@ def delete_login_logs(log_ids: str = Query(..., description="要删除的日志I
 
 @router.delete("/truncate", summary="清空登录日志")
 def truncate_login_logs():
-    """
-    清空所有登录日志记录
-    """
     LoginLogsService.truncate_logs()
     return {"message": "清空成功"}
