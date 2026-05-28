@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from configs import BaseConfig
 from datetime import datetime
 
-router = APIRouter(tags=["Health"])
+router = APIRouter(tags=["Public"])
 
 
 @router.get("/", summary="Health Check")
@@ -15,11 +15,3 @@ def health_check():
         "message": f"{BaseConfig.app_title} API is running",
         "current_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
-
-
-@router.get("/ping", summary="Ping")
-def ping():
-    """
-    Ping 接口
-    """
-    return {"message": "pong"}
