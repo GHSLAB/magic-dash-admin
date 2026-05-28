@@ -13,19 +13,13 @@ window.dash_clientside = Object.assign({}, window.dash_clientside, {
     clientside_basic: {
         // 处理核心页面侧边栏展开/收起
         handleSideCollapse: (nClicks, originIcon, coreConfig) => {
-            // 若先前为展开状态，执行折叠
             if (originIcon === 'antd-menu-fold') {
-                // 先折叠菜单，再缩窄宽度，避免布局跳动
                 dash_clientside.set_props('core-side-menu', { inlineCollapsed: true });
                 dash_clientside.set_props('core-side-menu-affix', { style: { width: 80 } });
                 return 'antd-menu-unfold';
             } else {
-                // 先展宽容器，再展开菜单
+                dash_clientside.set_props('core-side-menu', { inlineCollapsed: false });
                 dash_clientside.set_props('core-side-menu-affix', { style: { width: coreConfig.core_side_width } });
-                // 延迟一帧再展开菜单，让宽度先生效
-                requestAnimationFrame(() => {
-                    dash_clientside.set_props('core-side-menu', { inlineCollapsed: false });
-                });
                 return 'antd-menu-fold';
             }
         },

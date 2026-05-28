@@ -8,16 +8,33 @@
     overflow: hidden;
 }
 
-/* 彻底禁用Ant Design菜单所有内部过渡动画，防止抖动 */
+/* 禁用Ant Design菜单非必要的过渡动画 */
 #core-side-menu,
 #core-side-menu *,
-#core-side-menu .ant-menu-item,
 #core-side-menu .ant-menu-submenu,
-#core-side-menu .ant-menu-submenu-title,
 #core-side-menu .ant-menu-item-group-title,
 #core-side-menu .ant-menu-item-group {
     transition: none !important;
     animation: none !important;
+}
+
+/* 为折叠/展开动画启用关键属性平滑过渡（覆盖上方的transition:none） */
+#core-side-menu .ant-menu-item,
+#core-side-menu .ant-menu-submenu-title {
+    transition: padding 0.2s ease !important;
+}
+
+#core-side-menu .ant-menu-item > span:not(.ant-menu-item-icon),
+#core-side-menu .ant-menu-submenu-title > span:not(.ant-menu-item-icon):not(.ant-menu-submenu-arrow) {
+    transition: opacity 0.15s ease, max-width 0.15s ease !important;
+}
+
+#core-side-menu .ant-menu-submenu-arrow {
+    transition: opacity 0.15s ease !important;
+}
+
+#core-side-menu .ant-menu-item-group-title {
+    transition: font-size 0.15s ease !important;
 }
 
 #core-side-menu .ant-menu-item-selected {
@@ -69,5 +86,7 @@
 
 /* 折叠状态下SubMenu标题文字隐藏，图标保留 */
 #core-side-menu.ant-menu-inline-collapsed .ant-menu-submenu-title > span:not(.ant-menu-item-icon):not(.ant-menu-submenu-arrow) {
-    display: none;
+    opacity: 0 !important;
+    max-width: 0 !important;
+    overflow: hidden !important;
 }
