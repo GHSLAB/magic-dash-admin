@@ -38,7 +38,7 @@ def render():
                         html.Br(),
                         "本页面模块路径：",
                         fac.AntdText(
-                            "views/core_pages/independent_wildcard_page.py", strong=True
+                            "views/demos/independent_wildcard_page.py", strong=True
                         ),
                     ]
                 ),

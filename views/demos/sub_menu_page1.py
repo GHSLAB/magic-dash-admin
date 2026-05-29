@@ -35,7 +35,7 @@ def render():
                 description=fac.AntdText(
                     [
                         "本页面模块路径：",
-                        fac.AntdText("views/core_pages/sub_menu_page1.py", strong=True),
+                        fac.AntdText("views/demos/sub_menu_page1.py", strong=True),
                     ]
                 ),
             ),

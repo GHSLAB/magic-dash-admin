@@ -15,7 +15,7 @@ def render():
                 [
                     "本页面模块路径：",
                     fac.AntdText(
-                        "views/core_pages/demo/independent_page_demo.py", strong=True
+                        "views/demos/independent_page_demo.py", strong=True
                     ),
                 ]
             ),

@@ -3,7 +3,7 @@ from feffery_dash_utils.style_utils import style
 
 
 def render():
-    """子页面：子菜单演示3渲染简单示例"""
+    """子页面：子菜单演示2渲染简单示例"""
 
     return fac.AntdSpace(
         [
@@ -12,7 +12,7 @@ def render():
                     {"title": "主要页面"},
                     {"title": "子菜单演示"},
                     {
-                        "title": "子菜单演示3",
+                        "title": "子菜单演示2",
                         "menuItems": [
                             {
                                 "title": "子菜单演示1",
@@ -20,8 +20,8 @@ def render():
                                 "target": "_blank",
                             },
                             {
-                                "title": "子菜单演示2",
-                                "href": "/core/sub-menu-page2",
+                                "title": "子菜单演示3",
+                                "href": "/core/sub-menu-page3",
                                 "target": "_blank",
                             },
                         ],
@@ -31,11 +31,11 @@ def render():
             fac.AntdAlert(
                 type="info",
                 showIcon=True,
-                message="这里是子菜单演示3演示示例",
+                message="这里是子菜单演示2演示示例",
                 description=fac.AntdText(
                     [
                         "本页面模块路径：",
-                        fac.AntdText("views/core_pages/sub_menu_page3.py", strong=True),
+                        fac.AntdText("views/demos/sub_menu_page2.py", strong=True),
                     ]
                 ),
             ),

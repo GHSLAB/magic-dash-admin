@@ -2,8 +2,7 @@ from dash import html
 import feffery_antd_components as fac
 from feffery_dash_utils.style_utils import style
 
-# 令对应当前页面的回调函数子模块生效
-import callbacks.core_pages_c.page1_c  # noqa: F401
+import callbacks.demos_c.page1_c  # noqa: F401
 
 
 def render():
@@ -21,10 +20,10 @@ def render():
                         "本页面简单演示了如何在当前项目模板中添加新的自定义页面，且页面内容中包含由回调函数控制的简单演示用交互功能。",
                         html.Br(),
                         "本页面模块路径：",
-                        fac.AntdText("views/core_pages/page1.py", strong=True),
+                        fac.AntdText("views/demos/page1.py", strong=True),
                         html.Br(),
                         "本页面回调模块路径：",
-                        fac.AntdText("callbacks/core_pages_c/page1_c.py", strong=True),
+                        fac.AntdText("callbacks/demos_c/page1_c.py", strong=True),
                     ]
                 ),
             ),

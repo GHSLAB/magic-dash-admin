@@ -12,7 +12,6 @@ def render(current_url: str):
         current_url (str): 当前url
     """
 
-    # 以yarl为例，解析当前url中的各部分信息
     parsed_url = URL(current_url)
 
     return fac.AntdSpace(
@@ -26,7 +25,7 @@ def render(current_url: str):
                     [
                         "本页面模块路径：",
                         fac.AntdText(
-                            "views/core_pages/url_params_page.py", strong=True
+                            "views/demos/url_params_page.py", strong=True
                         ),
                     ]
                 ),

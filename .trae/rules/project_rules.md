@@ -1,6 +1,5 @@
 ---
-alwaysApply: false
-description: 
+alwaysApply: true
 ---
 # Magic Dash Admin 项目级规则
 
@@ -22,6 +21,7 @@ description:
 - 代码文件顶部应包含模块说明
 - 函数/方法需要包含 docstring 文档字符串
 - 复杂逻辑应添加行内注释说明
+- 不要删除来的注释，保留注释说明
 
 #### 示例
 ```python
