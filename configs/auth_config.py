@@ -38,17 +38,17 @@ class AuthConfig:
             "type": "exclude",
             "keys": [
                 # 常规用户禁止访问系统管理相关页面
-                "/core/login-logs",
+                "/system/login-logs",
                 "/system/user_management",
                 "/system/department_management",
-                "/core/api-doc",
+                "/system/api-doc",
             ],
         },
         "editor": {
             "type": "exclude",
             "keys": [
                 # 编辑人员禁止访问系统管理相关页面
-                "/core/login-logs",
+                "/system/login-logs",
                 "/system/user_management",
             ],
         },

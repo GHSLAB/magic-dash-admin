@@ -73,10 +73,10 @@ class RouterConfig:
                         {
                             "component": "Item",
                             "props": {
-                                "key": "/core/login-logs",
+                                "key": "/system/login-logs",
                                 "title": "登录日志",
                                 "icon": "antd-login",
-                                "href": "/core/login-logs",
+                                "href": "/system/login-logs",
                             },
                         },
                     ],
@@ -84,10 +84,10 @@ class RouterConfig:
                 {
                     "component": "Item",
                     "props": {
-                        "key": "/core/api-doc",
+                        "key": "/system/api-doc",
                         "title": "API文档",
                         "icon": "antd-api",
-                        "href": "/core/api-doc",
+                        "href": "/system/api-doc",
                     },
                 },
             ],
@@ -202,8 +202,8 @@ class RouterConfig:
         "/demos/independent-page": "独立页面渲染入口页",
         "/demos/independent-wildcard-page": "独立通配页面渲染入口页",
         "/demos/url-params-page": "url参数提取示例",
-        "/core/login-logs": "登录日志",
-        "/core/api-doc": "API文档",
+        "/system/login-logs": "登录日志",
+        "/system/api-doc": "API文档",
         "/demos/other-page1": "其他页面1",
         "/403-demo": "403状态页演示",
         "/404-demo": "404状态页演示",
@@ -234,5 +234,5 @@ class RouterConfig:
         "/demos/sub-menu-page1": ["子菜单演示"],
         "/demos/sub-menu-page2": ["子菜单演示"],
         "/demos/sub-menu-page3": ["子菜单演示"],
-        "/core/login-logs": ["日志管理"],
+        "/system/login-logs": ["日志管理"],
     }

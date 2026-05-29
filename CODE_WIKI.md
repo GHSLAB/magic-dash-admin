@@ -429,7 +429,7 @@ FefferyTopProgress (顶部进度条)
 | `/core/independent-wildcard-page` | `views.core_pages.demo.independent_wildcard_page` |
 | `/core/url-params-page` | `views.core_pages.demo.url_params_page` |
 | `/system/user_management` | `views.system.user_management` |
-| `/core/login-logs` | `views.core_pages.login_logs` |
+| `/system/login-logs` | `views.core_pages.login_logs` |
 
 ### 7.4 状态页面 (`views/status_pages/`)
 
@@ -842,7 +842,7 @@ uv run python tools/clear_pycache.py
     ├── /           → 首页
     ├── /index      → 首页 (别名)
     ├── /system/user_management → 用户管理
-    ├── /core/login-logs        → 登录日志
+    ├── /system/login-logs        → 登录日志
     ├── /core/page1             → 主要页面1
     ├── /core/sub-menu-page1/2/3 → 子菜单演示
     ├── /core/independent-page   → 独立页面入口
@@ -860,7 +860,7 @@ uv run python tools/clear_pycache.py
 |----------|------|------|
 | `all` | 可访问全部页面 | admin 角色 |
 | `include` | 仅可访问指定页面 (首页自动纳入) | — |
-| `exclude` | 不可访问指定页面 | normal 角色禁止访问 `/core/login-logs` |
+| `exclude` | 不可访问指定页面 | normal 角色禁止访问 `/system/login-logs` |
 
 **权限检查流程** (在 `root_router` 中执行)：
 

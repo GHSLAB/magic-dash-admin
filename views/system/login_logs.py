@@ -4,15 +4,13 @@ from feffery_dash_utils.style_utils import style
 
 from models.logs import LoginLogs
 
-# 令对应当前页面的回调函数子模块生效
-import callbacks.core_pages_c.login_logs_c  # noqa: F401
+import callbacks.system_c.login_logs_c  # noqa: F401
 
 
 def render():
     """子页面：系统管理-日志管理-登录日志"""
 
     return [
-        # 稳定触发初始化数据加载
         fuc.FefferyTimeout(id="core-login-logs-table-init-data-trigger", delay=0),
         fac.AntdSpace(
             [
