@@ -16,12 +16,12 @@ def render():
                         "menuItems": [
                             {
                                 "title": "子菜单演示1",
-                                "href": "/core/sub-menu-page1",
+                                "href": "/demos/sub-menu-page1",
                                 "target": "_blank",
                             },
                             {
                                 "title": "子菜单演示2",
-                                "href": "/core/sub-menu-page2",
+                                "href": "/demos/sub-menu-page2",
                                 "target": "_blank",
                             },
                         ],

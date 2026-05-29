@@ -103,18 +103,18 @@ class RouterConfig:
                     "component": "Item",
                     "props": {
                         "title": "主要页面1",
-                        "key": "/core/page1",
+                        "key": "/demos/page1",
                         "icon": "antd-app-store",
-                        "href": "/core/page1",
+                        "href": "/demos/page1",
                     },
                 },
                 {
                     "component": "Item",
                     "props": {
                         "title": "其他页面1",
-                        "key": "/core/other-page1",
+                        "key": "/demos/other-page1",
                         "icon": "antd-app-store",
-                        "href": "/core/other-page1",
+                        "href": "/demos/other-page1",
                     },
                 },
                 {
@@ -128,25 +128,25 @@ class RouterConfig:
                         {
                             "component": "Item",
                             "props": {
-                                "key": "/core/sub-menu-page1",
+                                "key": "/demos/sub-menu-page1",
                                 "title": "子菜单演示1",
-                                "href": "/core/sub-menu-page1",
+                                "href": "/demos/sub-menu-page1",
                             },
                         },
                         {
                             "component": "Item",
                             "props": {
-                                "key": "/core/sub-menu-page2",
+                                "key": "/demos/sub-menu-page2",
                                 "title": "子菜单演示2",
-                                "href": "/core/sub-menu-page2",
+                                "href": "/demos/sub-menu-page2",
                             },
                         },
                         {
                             "component": "Item",
                             "props": {
-                                "key": "/core/sub-menu-page3",
+                                "key": "/demos/sub-menu-page3",
                                 "title": "子菜单演示3",
-                                "href": "/core/sub-menu-page3",
+                                "href": "/demos/sub-menu-page3",
                             },
                         },
                     ],
@@ -155,27 +155,27 @@ class RouterConfig:
                     "component": "Item",
                     "props": {
                         "title": "独立页面渲染入口页",
-                        "key": "/core/independent-page",
+                        "key": "/demos/independent-page",
                         "icon": "antd-app-store",
-                        "href": "/core/independent-page",
+                        "href": "/demos/independent-page",
                     },
                 },
                 {
                     "component": "Item",
                     "props": {
                         "title": "独立通配页面渲染入口页",
-                        "key": "/core/independent-wildcard-page",
+                        "key": "/demos/independent-wildcard-page",
                         "icon": "antd-app-store",
-                        "href": "/core/independent-wildcard-page",
+                        "href": "/demos/independent-wildcard-page",
                     },
                 },
                 {
                     "component": "Item",
                     "props": {
                         "title": "url参数提取示例",
-                        "key": "/core/url-params-page",
+                        "key": "/demos/url-params-page",
                         "icon": "antd-link",
-                        "href": "/core/url-params-page",
+                        "href": "/demos/url-params-page",
                     },
                 },
             ],
@@ -184,7 +184,7 @@ class RouterConfig:
 
     # 通配页面模式字典
     wildcard_patterns: dict = {
-        "独立通配页面演示": re.compile(r"^/core/independent-wildcard-page/demo/(.*?)$")
+        "独立通配页面演示": re.compile(r"^/demos/independent-wildcard-page/demo/(.*?)$")
     }
 
     # 有效页面pathname地址 -> 页面标题映射字典
@@ -195,28 +195,28 @@ class RouterConfig:
         "/system/user_management": "用户管理",
         "/system/department_management": "部门管理",
         index_pathname: "首页",
-        "/core/page1": "主要页面1",
-        "/core/sub-menu-page1": "子菜单演示1",
-        "/core/sub-menu-page2": "子菜单演示2",
-        "/core/sub-menu-page3": "子菜单演示3",
-        "/core/independent-page": "独立页面渲染入口页",
-        "/core/independent-wildcard-page": "独立通配页面渲染入口页",
-        "/core/url-params-page": "url参数提取示例",
+        "/demos/page1": "主要页面1",
+        "/demos/sub-menu-page1": "子菜单演示1",
+        "/demos/sub-menu-page2": "子菜单演示2",
+        "/demos/sub-menu-page3": "子菜单演示3",
+        "/demos/independent-page": "独立页面渲染入口页",
+        "/demos/independent-wildcard-page": "独立通配页面渲染入口页",
+        "/demos/url-params-page": "url参数提取示例",
         "/core/login-logs": "登录日志",
         "/core/api-doc": "API文档",
-        "/core/other-page1": "其他页面1",
+        "/demos/other-page1": "其他页面1",
         "/403-demo": "403状态页演示",
         "/404-demo": "404状态页演示",
         "/500-demo": "500状态页演示",
         # 独立渲染页面
-        "/core/independent-page/demo": "独立页面演示示例",
+        "/demos/independent-page/demo": "独立页面演示示例",
         # 独立通配渲染页面
         wildcard_patterns["独立通配页面演示"]: "独立通配页面演示示例",
     }
 
     # 独立渲染展示的核心页面
     independent_core_pathnames: List[Union[str, re.Pattern]] = [
-        "/core/independent-page/demo",
+        "/demos/independent-page/demo",
         wildcard_patterns["独立通配页面演示"],
     ]
 
@@ -231,8 +231,8 @@ class RouterConfig:
 
     # 部分页面pathname对应要展开的子菜单层级
     side_menu_open_keys: dict = {
-        "/core/sub-menu-page1": ["子菜单演示"],
-        "/core/sub-menu-page2": ["子菜单演示"],
-        "/core/sub-menu-page3": ["子菜单演示"],
+        "/demos/sub-menu-page1": ["子菜单演示"],
+        "/demos/sub-menu-page2": ["子菜单演示"],
+        "/demos/sub-menu-page3": ["子菜单演示"],
         "/core/login-logs": ["日志管理"],
     }

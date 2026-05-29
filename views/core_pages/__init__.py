@@ -31,7 +31,7 @@ def render(current_user_access_rule: str, current_pathname: str = None):
     # 判断是否需要独立渲染
     if current_pathname in RouterConfig.independent_core_pathnames:
         # 返回不同地址规则对应页面内容
-        if current_pathname == "/core/independent-page/demo":
+        if current_pathname == "/demos/independent-page/demo":
             return independent_page_demo.render()
 
     # 判断是否需要独立通配渲染

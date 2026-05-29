@@ -20,19 +20,19 @@ def render():
                         "演示独立通配页面：",
                         html.A(
                             "通配演示1",
-                            href="/core/independent-wildcard-page/demo/a",
+                            href="/demos/independent-wildcard-page/demo/a",
                             target="_blank",
                         ),
                         "、",
                         html.A(
                             "通配演示2",
-                            href="/core/independent-wildcard-page/demo/b",
+                            href="/demos/independent-wildcard-page/demo/b",
                             target="_blank",
                         ),
                         "、",
                         html.A(
                             "通配演示3",
-                            href="/core/independent-wildcard-page/demo/c",
+                            href="/demos/independent-wildcard-page/demo/c",
                             target="_blank",
                         ),
                         html.Br(),

@@ -19,7 +19,7 @@ def render():
                     [
                         "点击",
                         html.A(
-                            "此处", href="/core/independent-page/demo", target="_blank"
+                            "此处", href="/demos/independent-page/demo", target="_blank"
                         ),
                         "打开示例独立显示页面。",
                         html.Br(),
