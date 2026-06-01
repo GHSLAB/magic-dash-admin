@@ -5,16 +5,11 @@ def render(pathname: str, current_url: str = None):
     """渲染pathname对应的页面内容"""
 
     # 核心页面模块
-    from views.core_pages import (
-        index,
-        login_logs,
-    )
-
-    # 仪表盘模块
-    from views.dashboard import dashboard
+    from views.core_pages import index
 
     # 系统管理模块
     from views.system import (
+        login_logs,
         user_management,
         department_management,
         api_doc,
@@ -42,10 +37,6 @@ def render(pathname: str, current_url: str = None):
     # 首页
     if pathname == "/":
         page_content = index.render()
-
-    # 仪表盘
-    elif pathname == "/core/dashboard":
-        page_content = dashboard.render()
 
     # 主要页面1
     elif pathname == "/demos/page1":
