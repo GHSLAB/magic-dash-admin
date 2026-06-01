@@ -14,7 +14,7 @@ def render():
 
     return [
         fuc.FefferyTimeout(
-            id="system-user-management-table-init-data-trigger", delay=0
+            id="system-user-management-table-init-data-trigger", delay=0.1
         ),
         fac.AntdSpace(
             [

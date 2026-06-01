@@ -15,7 +15,7 @@ from service import LoginLogsService
 @app.callback(
     Output("core-login-logs-table", "data"),
     [
-        Input("core-login-logs-table-init-data-trigger", "timeoutCount"),
+        Input("system-login-logs-table-init-data-trigger", "timeoutCount"),
         Input("core-login-logs-table", "pagination"),
         Input("core-login-logs-table", "sorter"),
         Input("core-login-logs-table", "filter"),

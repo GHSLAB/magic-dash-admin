@@ -11,7 +11,7 @@ def render():
     """子页面：系统管理-日志管理-登录日志"""
 
     return [
-        fuc.FefferyTimeout(id="core-login-logs-table-init-data-trigger", delay=0),
+        fuc.FefferyTimeout(id="system-login-logs-table-init-data-trigger", delay=0.1),
         fac.AntdSpace(
             [
                 fac.AntdBreadcrumb(

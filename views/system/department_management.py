@@ -12,7 +12,7 @@ def render():
 
     return [
         fuc.FefferyTimeout(
-            id="system-dept-management-table-init-data-trigger", delay=0
+            id="system-dept-management-table-init-data-trigger", delay=0.1
         ),
         fac.AntdSpace(
             [
@@ -119,9 +119,7 @@ def render():
                 ),
                 fac.AntdModal(
                     id="system-dept-management-edit-dept-modal",
-                    title=fac.AntdSpace(
-                        [fac.AntdIcon(icon="antd-edit"), "编辑部门"]
-                    ),
+                    title=fac.AntdSpace([fac.AntdIcon(icon="antd-edit"), "编辑部门"]),
                     mask=False,
                     renderFooter=True,
                     okClickClose=False,
